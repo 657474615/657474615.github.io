@@ -1,15 +1,15 @@
-<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>把一台老车机重新做了一遍：宝骏 510 天宝车机 DIY 版功能介绍 | 小Xiang</title><meta name="author" content="小Xiang"><meta name="copyright" content="小Xiang"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="适用车型：宝骏 510（天宝 CN180S 车机，i.MX6DL 平台，Qt 5.2 + Python 2.7）固件版本：DIY V6.0.0（2026-12-24 图文介绍版）性质：基于原厂固件的个人技术向增强，不修改原厂二进制，保留全部原厂功能，可一键切回原厂桌面。  一台 2017 年前后的原厂车机，放在今天看，地图不能升级、界面停在出厂年代、连个行程记录都没有。但它的硬件底子并不差：i.">
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>把一台老车机重新做了一遍：宝骏 510 天宝车机 DIY 版功能全解与迭代实录 | 小Xiang</title><meta name="author" content="小Xiang"><meta name="copyright" content="小Xiang"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="不换硬件、不改原厂二进制，按 55 项注入清单把一台 2017 年的天宝车机重做成实时桌面、数字仪表、行程轨迹、拼音导航与 Home Assistant 联动；附完整迭代过程与 20 张实机截图。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="把一台老车机重新做了一遍：宝骏 510 天宝车机 DIY 版功能介绍">
+<meta property="og:title" content="把一台老车机重新做了一遍：宝骏 510 天宝车机 DIY 版功能全解与迭代实录">
 <meta property="og:url" content="https://xxiqq.com/2026/12/27/%E6%8A%8A%E4%B8%80%E5%8F%B0%E8%80%81%E8%BD%A6%E6%9C%BA%E9%87%8D%E6%96%B0%E5%81%9A%E4%BA%86%E4%B8%80%E9%81%8D%EF%BC%9A%E5%AE%9D%E9%AA%8F%20510%20%E5%A4%A9%E5%AE%9D%E8%BD%A6%E6%9C%BA%20DIY%20%E7%89%88%E5%8A%9F%E8%83%BD%E4%BB%8B%E7%BB%8D/index.html">
 <meta property="og:site_name" content="小Xiang">
-<meta property="og:description" content="适用车型：宝骏 510（天宝 CN180S 车机，i.MX6DL 平台，Qt 5.2 + Python 2.7）固件版本：DIY V6.0.0（2026-12-24 图文介绍版）性质：基于原厂固件的个人技术向增强，不修改原厂二进制，保留全部原厂功能，可一键切回原厂桌面。  一台 2017 年前后的原厂车机，放在今天看，地图不能升级、界面停在出厂年代、连个行程记录都没有。但它的硬件底子并不差：i.">
+<meta property="og:description" content="不换硬件、不改原厂二进制，按 55 项注入清单把一台 2017 年的天宝车机重做成实时桌面、数字仪表、行程轨迹、拼音导航与 Home Assistant 联动；附完整迭代过程与 20 张实机截图。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://img.picui.cn/free/2024/08/23/66c8ac383b173.png">
 <meta property="article:published_time" content="2026-12-27T12:35:00.000Z">
-<meta property="article:modified_time" content="2026-12-27T12:35:38.224Z">
+<meta property="article:modified_time" content="2026-12-27T12:42:14.539Z">
 <meta property="article:author" content="小Xiang">
-<meta property="article:tag" content="小Xiang">
+<meta property="article:tag" content="宝骏510, 车机DIY, i.MX6DL, Qt&#x2F;QML, 蓝牙A2DP, Home Assistant, 离线地图">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://img.picui.cn/free/2024/08/23/66c8ac383b173.png"><link rel="shortcut icon" href="https://img.picui.cn/free/2024/08/23/66c8ac383b173.png"><link rel="canonical" href="https://xxiqq.com/2026/12/27/%E6%8A%8A%E4%B8%80%E5%8F%B0%E8%80%81%E8%BD%A6%E6%9C%BA%E9%87%8D%E6%96%B0%E5%81%9A%E4%BA%86%E4%B8%80%E9%81%8D%EF%BC%9A%E5%AE%9D%E9%AA%8F%20510%20%E5%A4%A9%E5%AE%9D%E8%BD%A6%E6%9C%BA%20DIY%20%E7%89%88%E5%8A%9F%E8%83%BD%E4%BB%8B%E7%BB%8D/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
   root: '/',
@@ -51,12 +51,12 @@
   },
   autoDarkmode: false
 }</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
-  title: '把一台老车机重新做了一遍：宝骏 510 天宝车机 DIY 版功能介绍',
+  title: '把一台老车机重新做了一遍：宝骏 510 天宝车机 DIY 版功能全解与迭代实录',
   isPost: true,
   isHome: false,
   isHighlightShrink: false,
   isToc: true,
-  postUpdate: '2026-12-27 20:35:38'
+  postUpdate: '2026-12-27 20:42:14'
 }</script><script>(win=>{
       win.saveToLocal = {
         set: (key, value, ttl) => {
@@ -153,13 +153,14 @@
         }
       }
       detectApple()
-    })(window)</script></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="https://img.picui.cn/free/2024/08/23/66c8ac383b173.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">5</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">3</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">1</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header"><nav id="nav"><span id="blog-info"><a href="/" title="小Xiang"><span class="site-name">小Xiang</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">把一台老车机重新做了一遍：宝骏 510 天宝车机 DIY 版功能介绍</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-27T12:35:00.000Z" title="发表于 2026-12-27 20:35:00">2026-12-27</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-27T12:35:38.224Z" title="更新于 2026-12-27 20:35:38">2026-12-27</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/DIY/">DIY</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="把一台老车机重新做了一遍：宝骏 510 天宝车机 DIY 版功能介绍"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><blockquote>
-<p>适用车型：宝骏 510（天宝 CN180S 车机，i.MX6DL 平台，Qt 5.2 + Python 2.7）<br>固件版本：DIY V6.0.0（2026-12-24 图文介绍版）<br>性质：基于原厂固件的个人技术向增强，<strong>不修改原厂二进制</strong>，保留全部原厂功能，可一键切回原厂桌面。</p>
+    })(window)</script></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="https://img.picui.cn/free/2024/08/23/66c8ac383b173.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">5</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">4</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">1</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header"><nav id="nav"><span id="blog-info"><a href="/" title="小Xiang"><span class="site-name">小Xiang</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">把一台老车机重新做了一遍：宝骏 510 天宝车机 DIY 版功能全解与迭代实录</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-27T12:35:00.000Z" title="发表于 2026-12-27 20:35:00">2026-12-27</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-27T12:42:14.539Z" title="更新于 2026-12-27 20:42:14">2026-12-27</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E6%8A%98%E8%85%BEDIY/">折腾DIY</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="把一台老车机重新做了一遍：宝骏 510 天宝车机 DIY 版功能全解与迭代实录"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><h1 id="把一台老车机重新做了一遍：宝骏-510-天宝车机-DIY-版功能全解与迭代实录"><a href="#把一台老车机重新做了一遍：宝骏-510-天宝车机-DIY-版功能全解与迭代实录" class="headerlink" title="把一台老车机重新做了一遍：宝骏 510 天宝车机 DIY 版功能全解与迭代实录"></a>把一台老车机重新做了一遍：宝骏 510 天宝车机 DIY 版功能全解与迭代实录</h1><blockquote>
+<p>适用车型：宝骏 510（天宝 CN180S 车机 / NAV118BU01，i.MX6DL 平台，Qt 5.2 + Python 2.7）<br>固件版本：<strong>DIY V6.0.0</strong>（2026-12-26 打包，verify 217/217、audit 201/201）<br>性质：基于原厂固件的个人技术向增强，<strong>不修改原厂二进制、不改动原厂 <code>/etc</code> 文件的原有行与权限</strong>，可一键切回原厂桌面<br>开源地址：<a target="_blank" rel="noopener" href="https://github.com/657474615/baojun510-cn180s-diy">https://github.com/657474615/baojun510-cn180s-diy</a>（源码公开，仅限个人学习研究与非商业使用）</p>
 </blockquote>
 <p>一台 2017 年前后的原厂车机，放在今天看，地图不能升级、界面停在出厂年代、连个行程记录都没有。但它的硬件底子并不差：i.MX6DL、720P 屏、蓝牙、GPS、SD 卡一应俱全。</p>
-<p>这次折腾没有换硬件，也没有动原厂一分一毫——原厂 <code>shell</code> / <code>ui</code> 二进制 MD5 与出厂完全一致，启动脚本只追加了一行受保护的自定义调用。所有新能力都以独立脚本和独立 QML 桌面的形式“外挂”在原厂系统之上，底下这些功能，全是车机上真实跑出来的画面。</p>
+<p>这次折腾没有换硬件，也没有改动原厂 <code>shell</code> / <code>ui</code> 二进制（MD5 与出厂完全一致）、没有改动原厂启动脚本的原有行与权限：只在 <code>/etc/rc.local_deferred</code> 末尾追加 1 行带 <code>[ -x ]</code> 保护的 DIY 调用，并补齐 <code>/etc/init.d/sshd</code> 自启脚本（恢复原厂 <code>rc5.d/S09sshd</code> 缺失的目标），均可独立移除。所有新能力都以独立 QML 桌面和独立守护进程的形式”外挂”在原厂系统之上，从 12 月 9 日第一版测试包到 12 月 26 日 V6.0.0 正式打包，前后经历了十几轮迭代。</p>
+<p>下面这些画面，全部是车机上的真实 1280×720 抓帧，不是渲染效果图。</p>
 <hr>
-<h2 id="一、先看硬件：这台车机的底子"><a href="#一、先看硬件：这台车机的底子" class="headerlink" title="一、先看硬件：这台车机的底子"></a>一、先看硬件：这台车机的底子</h2><p>改软件之前，先认一下硬件。这台车机上的是 <strong>天宝主机</strong>（SGMW NAV118BU01 / NAVI-18-01，HW005 / SW0039），不是航盛版本，拆开看主板能对上的大致是这样一套组合：</p>
+<h2 id="一、先看硬件：这台车机的底子与工程约束"><a href="#一、先看硬件：这台车机的底子与工程约束" class="headerlink" title="一、先看硬件：这台车机的底子与工程约束"></a>一、先看硬件：这台车机的底子与工程约束</h2><p>改软件之前，先认一下硬件。这台车机上的是 <strong>天宝主机</strong>（SGMW NAV118BU01 / NAVI-18-01，HW005 / SW0039），不是航盛版本。</p>
 <table>
 <thead>
 <tr>
@@ -212,30 +213,25 @@
 <td>ELM327 蓝牙 OBD 适配器，读取转速、水温、负荷、节气门等车辆数据</td>
 </tr>
 </tbody></table>
-<p>这套硬件放在今天说不上强：双核 A9、入门级 GC880 GPU、720P 屏、有限的 eMMC 读写寿命。所以整个 DIY 功能都是<strong>贴着硬件边界</strong>设计的——</p>
+<p>这套硬件放在今天说不上强：双核 A9、入门级 GC880 GPU、720P 屏、有限的 eMMC 读写寿命。所以整个 DIY 功能都是<strong>贴着硬件边界</strong>设计的：</p>
 <ul>
-<li>界面大量使用懒加载与按需销毁（地图面板关闭即释放），避免常驻 QML 对象拖慢渲染；</li>
-<li>轮询间隔分级：仪表盘 0.5 秒、行程索引 2 秒、实时时钟 1 秒，不必要的地方不刷新；</li>
+<li>界面大量使用懒加载与按需销毁（地图面板关闭即释放、悬浮控件由 <code>Loader</code> 管理），避免常驻 QML 对象拖慢渲染；</li>
+<li>轮询间隔分级：GPS 里程积分 0.4 秒、仪表盘与行程采样 0.5 秒、行程索引 2 秒、实时时钟 1 秒，不必要的地方不刷新；</li>
 <li>本地视频交给 VPU 硬解 + 硬件叠加层输出，QML 只画控制栏，不走 CPU 软解；</li>
-<li>行程与日志先内存缓冲、批量原子落盘，既保护 SD 卡寿命，也避免断电写坏数据；</li>
-<li>拼音联想、地图瓦片代理都放在独立后台线程，主界面不卡顿。</li>
+<li>行程与日志先内存缓冲、批量原子落盘（临时文件 + fsync + 重命名），既保护 SD 卡寿命，也避免断电写坏数据；</li>
+<li>拼音联想、地图瓦片代理、POI 检索都放在独立后台线程，主界面不卡顿。</li>
 </ul>
 <p>也正因为 Qt 5.2 版本老（没有现成的 <code>Pinch</code> 手势、没有 <code>grabToImage</code>），地图双指缩放改成自写 <code>MultiPointTouchArea</code> 实现，截图采集则直接读 <code>/dev/fb0</code> 取真实屏幕帧。</p>
 <hr>
-<h2 id="二、主界面：把最常用的信息，放在最顺眼的位置"><a href="#二、主界面：把最常用的信息，放在最顺眼的位置" class="headerlink" title="二、主界面：把最常用的信息，放在最顺眼的位置"></a>二、主界面：把最常用的信息，放在最顺眼的位置</h2><blockquote>
-<p>[配图待补：主界面夜间模式（screenshots/01_home_night.png）]</p>
-</blockquote>
-<p>主桌面是一套重新设计的实时界面。左侧是大号数字时钟，这次把时间整体往上提了一截，视野更靠上、更聚焦；日期下方新增了一行农历，例如「<strong>农历冬月十六 · 丙午马年</strong>」，支持闰月、干支与生肖，1900–2100 年适用，本地计算、不依赖联网，随系统或 GPS 时间每秒同步。</p>
-<p>时钟下方紧接着是 OBD 车辆数据卡，右侧是导航与天气、底部是功能磁贴。顶部标识改成了自己的昵称「小Xiang」。</p>
-<p>如果白天强光下觉得深色界面不够清楚，一键就能切到日间配色——不是简单反色，而是针对强光环境单独调过的浅底深字高对比方案：</p>
-<blockquote>
-<p>[配图待补：主界面日间模式（screenshots/02_home_day.png）]</p>
-</blockquote>
-<p>系统资源页里还可以切换<strong>紧凑 / 标准 / 舒适</strong>三套全局排版，字号与行距按比例统一缩放，选择自动记忆。</p>
+<h2 id="二、主界面：把最常用的信息，放在最顺眼的位置"><a href="#二、主界面：把最常用的信息，放在最顺眼的位置" class="headerlink" title="二、主界面：把最常用的信息，放在最顺眼的位置"></a>二、主界面：把最常用的信息，放在最顺眼的位置</h2><p><img src="screenshots/01_home_night.png" alt="主界面夜间模式"></p>
+<p>主桌面是一套重新设计的实时界面。左侧是大号数字时钟，时间整体往上提了一截，视野更聚焦；日期下方新增了一行农历，例如「<strong>农历冬月十八 · 丙午马年</strong>」，支持闰月、干支与生肖，覆盖 1900–2100 年，本地计算、不依赖联网，随系统或 GPS 时间每秒同步。</p>
+<p>时钟下方紧接着是 OBD 车辆数据卡，右侧是实时导航小地图与媒体播放卡，底部是功能磁贴。顶部标识改成了自己的昵称「小Xiang」，右侧实时显示 WiFi、OBD、GPS 卫星数与时间。</p>
+<p>白天强光下觉得深色界面不够清楚，一键就能切到日间配色——不是简单反色，而是针对强光环境单独调过的浅底深字高对比方案：</p>
+<p><img src="screenshots/02_home_day.png" alt="主界面日间模式（12 月 24 日抓帧）"></p>
+<p>上面两张是 12 月 24 日抓帧，当时媒体入口还是小字「曲库 &gt; / 视频 &gt;」。12 月 26 日又把主页媒体卡片的两行小字改成了两枚 <strong>180×44 的大按钮</strong>（按下高亮），播放控制上移、进度条与时间重新排布，行车中盲点也不再费劲：</p>
+<p><img src="screenshots/r12_home_media2.png" alt="主页媒体大按钮"></p>
 <hr>
-<h2 id="三、数字仪表盘：车速、油耗、驾驶评分，一眼看全"><a href="#三、数字仪表盘：车速、油耗、驾驶评分，一眼看全" class="headerlink" title="三、数字仪表盘：车速、油耗、驾驶评分，一眼看全"></a>三、数字仪表盘：车速、油耗、驾驶评分，一眼看全</h2><blockquote>
-<p>[配图待补：数字仪表盘（screenshots/03_dash_cluster.png）]</p>
-</blockquote>
+<h2 id="三、数字仪表盘：车速、油耗、驾驶评分，一眼看全"><a href="#三、数字仪表盘：车速、油耗、驾驶评分，一眼看全" class="headerlink" title="三、数字仪表盘：车速、油耗、驾驶评分，一眼看全"></a>三、数字仪表盘：车速、油耗、驾驶评分，一眼看全</h2><p><img src="screenshots/03_dash_cluster.png" alt="数字仪表盘"></p>
 <p>点开底部「行车数据」，是一块重新布局的数字仪表盘：</p>
 <ul>
 <li><strong>中央大表盘 + 居中车速</strong>，取代原厂分散的指针风格；</li>
@@ -244,88 +240,142 @@
 <li>底部：驾驶评分磁贴，实时显示分数与「平稳 / 激烈」状态。</li>
 </ul>
 <p>数据来自外接 ELM327 蓝牙 OBD 与 GPS 串口双通道。GPS 里程按轨迹积分，约 0.4 秒刷新一次，且只在车辆真实移动时累计，避免停车漂移虚增里程。</p>
-<p><strong>驾驶评分</strong>是这轮新增的趣味模块：初始 100 分，急加速、急减速按幅度分级扣分，平稳行驶缓慢回分，每次变化都写日志留档，并预留了超速、急转弯扩展位。</p>
+<p><strong>驾驶评分</strong>是趣味模块：初始 100 分，急加速、急减速按幅度分级扣分，平稳行驶缓慢回分，每次变化都写日志留档，并预留了超速、急转弯扩展位。</p>
 <p>油耗方面也做了升级：有转速负荷时采用「速度-密度法」推算喷油量，无 MAF 时退回「道路负载法」（滚阻 + 风阻 + 热效率），比早期的简单估算更贴近真实路况（仍属模型估算，仅供参考）。</p>
 <hr>
-<h2 id="四、行程存档：每一趟路都有据可查"><a href="#四、行程存档：每一趟路都有据可查" class="headerlink" title="四、行程存档：每一趟路都有据可查"></a>四、行程存档：每一趟路都有据可查</h2><blockquote>
-<p>[配图待补：行程统计与最近行程（screenshots/04_dash_trip.png）]</p>
-</blockquote>
-<p>仪表盘里记录的是“本次行程”，而新增的【历史行程】页，则把每一次出行完整留存下来：</p>
-<ul>
+<h2 id="四、行程：从”本次行程”到”每一趟都有轨迹地图”"><a href="#四、行程：从”本次行程”到”每一趟都有轨迹地图”" class="headerlink" title="四、行程：从”本次行程”到”每一趟都有轨迹地图”"></a>四、行程：从”本次行程”到”每一趟都有轨迹地图”</h2><p>仪表盘里记录的是”本次行程”，而【行程统计】与【历史行程】把每一次出行完整留存下来。下图为 12 月 22 日的早期版本，当时最近行程按时间正序、尚无清除按钮：</p>
+<p><img src="screenshots/04_dash_trip.png" alt="行程统计页早期版本（12 月 22 日）"></p>
+<h3 id="最近行程：倒序-正序编号-行内清除"><a href="#最近行程：倒序-正序编号-行内清除" class="headerlink" title="最近行程：倒序 + 正序编号 + 行内清除"></a>最近行程：倒序 + 正序编号 + 行内清除</h3><p>「行车数据 → 行程统计」在 12 月 26 日改版后，最近行程按<strong>开始时间倒序</strong>排列（最新在最上），序号按列表顺序正序显示 <code>#1、#2、#3…</code>。每条右侧都有一枚「清除」按钮，点击后变成「确认清除」，二次确认才真正执行；同步删除 <code>trips.jsonl</code> 与 SD 卡存档、重算汇总并重新编号，序号不会回退错乱。当前效果如下：</p>
+<p><img src="screenshots/r14_dash_seq.png" alt="最近行程倒序与行内清除"></p>
+<h3 id="历史行程：SD-卡存档-家庭-WiFi-同步-HA"><a href="#历史行程：SD-卡存档-家庭-WiFi-同步-HA" class="headerlink" title="历史行程：SD 卡存档 + 家庭 WiFi 同步 HA"></a>历史行程：SD 卡存档 + 家庭 WiFi 同步 HA</h3><ul>
 <li>行程数据按日期目录写入 SD 卡 <code>carlogs/trips/YYYYMMDD/</code>，断电、熄火都能恢复；</li>
 <li>每趟记录起止时间、里程、平均/最高速度、驾驶评分、急加减速事件；</li>
-<li>每 3 秒采一个 GPS 轨迹点，约 120 秒或 40 点批量落盘，采用临时文件 + fsync + 重命名的原子写入，避免掉电损坏；</li>
-<li>熄火后自动收尾归档。</li>
+<li>每 2~5 秒采一个 GPS 轨迹点（最小距离门控），批量原子落盘，熄火后自动收尾归档；</li>
+<li>只有连上家庭 WiFi（<code>xiang-home</code>）时，才通过自研轻量 MQTT 3.1.1 客户端推送到 Home Assistant，自动创建 Discovery 传感器；不在家时只存本地，数据不出车。</li>
 </ul>
-<blockquote>
-<p>[配图待补：历史行程列表（screenshots/05_history.png）]</p>
-</blockquote>
-<p>列表页按日期展示每次行程的里程、耗时与评分，右上角还带 Home Assistant 同步状态标记。</p>
-<p>点进任意一条，就是这趟行程的完整画像——数值卡片、行驶轨迹回放，以及急加减速事件的时间点：</p>
-<blockquote>
-<p>[配图待补：行程详情与轨迹（screenshots/06_history_detail.png）]</p>
-</blockquote>
-<p>只有连上家庭 WiFi（<code>xiang-home</code>）时，行程才会通过自研的轻量 MQTT 3.1.1 客户端推送到 Home Assistant，自动创建 Discovery 传感器；不在家时只存本地，数据不出车。旧版会把车辆数据上报到任何网络的逻辑也已收紧停用。</p>
+<p><img src="screenshots/05_history.png" alt="历史行程列表"></p>
+<p>点进任意一条，就是这趟行程的完整画像——数值卡片、急加减速事件时间点与行驶轨迹。12 月 24 日首版用的是简易 Canvas 轨迹：</p>
+<p><img src="screenshots/06_history_detail.png" alt="行程详情（12 月 24 日早期版本，Canvas 简易轨迹）"></p>
+<p>12 月 26 日把 Canvas 轨迹换成了独立的 <code>TrackMap.qml</code>，才有了<strong>叠加在高德离线/在线瓦片底图上的真实行驶轨迹</strong>：复用 8097 瓦片缓存与代理，做 WGS-84 → GCJ-02 纠偏，自动适配整条轨迹的缩放范围，优先使用已缓存的 z15–17 瓦片，起点绿点、终点红点，离线无瓦片时优雅回退：</p>
+<p><img src="screenshots/r12_hist_map_final.png" alt="历史行程轨迹叠加地图"></p>
 <hr>
-<h2 id="五、导航地图：放得更大，控件随心摆，输入靠拼音联想"><a href="#五、导航地图：放得更大，控件随心摆，输入靠拼音联想" class="headerlink" title="五、导航地图：放得更大，控件随心摆，输入靠拼音联想"></a>五、导航地图：放得更大，控件随心摆，输入靠拼音联想</h2><blockquote>
-<p>[配图待补：离线导航地图（screenshots/07_map.png）]</p>
-</blockquote>
-<p>地图页基于自建的 <code>MapView</code> 与瓦片代理实现，这轮做了几项体验升级：</p>
+<h2 id="五、导航地图：放得更大、控件随心摆、输入靠拼音联想"><a href="#五、导航地图：放得更大、控件随心摆、输入靠拼音联想" class="headerlink" title="五、导航地图：放得更大、控件随心摆、输入靠拼音联想"></a>五、导航地图：放得更大、控件随心摆、输入靠拼音联想</h2><p><img src="screenshots/07_map.png" alt="离线导航地图"></p>
+<p>地图页基于自建的 <code>MapView</code> 与瓦片代理实现，主要能力：</p>
 <ul>
-<li><strong>缩放更深</strong>：瓦片级别从 Z11–Z17 扩到 Z19（高德原始瓦片上限），再往上支持 Z20 插值放大，并在触顶时给出「当前无更高精度地图瓦片 · 已插值放大」的提示，不黑屏、不崩溃；</li>
+<li><strong>缩放更深</strong>：瓦片级别从 Z11–Z17 扩到 Z19（高德原始瓦片上限），再往上支持 Z20 插值放大，并在触顶时给出「当前无更高精度地图瓦片 · 已插值放大」提示，不黑屏、不崩溃；</li>
 <li><strong>缩放更顺</strong>：支持 0.5 级步进按钮与双指捏合连续缩放，高缩放级别下自动降低请求并发、限制同屏瓦片数，保护老平台 GPU；</li>
 <li><strong>离线更稳</strong>：缓存优先，网络不佳时回退已缓存父级瓦片插值显示；</li>
-<li><strong>地名更准</strong>：内置嘉祥县行政边界与 15 个镇街驻地坐标，采用县界约束 + 300 米滞回防抖，离线也能稳定显示「梁宝寺镇 - 曹西村」这样的镇村两级别地名。</li>
+<li><strong>地名更准</strong>：内置嘉祥县行政边界与镇街驻地坐标，采用县界约束 + 300 米滞回防抖，离线也能稳定显示「梁宝寺镇 - 曹西村」这样的镇村两级别地名。</li>
 </ul>
-<h3 id="地图控件可以自己“装修”"><a href="#地图控件可以自己“装修”" class="headerlink" title="地图控件可以自己“装修”"></a>地图控件可以自己“装修”</h3><blockquote>
-<p>[配图待补：地图控件自定义（screenshots/08_map_widgets.png）]</p>
-</blockquote>
-<p>目的地二维码、GPS 信息、定位状态、导航指引四个悬浮面板，现在全部是可以单独开关、缩放（0.7–1.3 倍）、拖动位置、一键复位的小组件。右上角【控件设置】里勾选即可显示或隐藏；关闭的面板由 <code>Loader</code> 懒加载直接销毁，不占渲染资源。位置、缩放、开关状态都持久化到配置文件，断电重启原样保留。</p>
-<h3 id="输入目的地：不用手机也能搜"><a href="#输入目的地：不用手机也能搜" class="headerlink" title="输入目的地：不用手机也能搜"></a>输入目的地：不用手机也能搜</h3><blockquote>
-<p>[配图待补：拼音联想虚拟键盘（screenshots/09_map_keyboard.png）]</p>
-</blockquote>
-<p>针对老车机没有输入法的痛点，新增了一块轻量虚拟键盘与拼音联想：</p>
+<h3 id="三套地图布局，自由切换"><a href="#三套地图布局，自由切换" class="headerlink" title="三套地图布局，自由切换"></a>三套地图布局，自由切换</h3><p>地图页顶部信息条显示道路名、转向、距离与限速预警状态；布局可在<strong>极简悬浮 / 左右分栏 / 底部抽屉</strong>间一键切换，切换时控件自动避让重排（不重叠、不遮挡顶底栏），布局选择持久化到配置文件：</p>
+<p><img src="screenshots/r11_map_split.png" alt="地图左右分栏布局"></p>
+<p><img src="screenshots/r11_map_drawer_open.png" alt="地图底部抽屉布局"></p>
+<h3 id="地图控件可以自己”装修”"><a href="#地图控件可以自己”装修”" class="headerlink" title="地图控件可以自己”装修”"></a>地图控件可以自己”装修”</h3><p>目的地二维码、GPS 信息、定位状态、导航指引四个悬浮面板，全部可以单独开关、缩放（0.7–1.3 倍）、拖动位置、一键复位。关闭的面板由 <code>Loader</code> 懒加载直接销毁，不占渲染资源；日常手动拖动的位置、缩放与开关状态断电重启原样保留（仅在切换布局或点击复位时才自动重排）。</p>
+<p><img src="screenshots/08_map_widgets.png" alt="地图控件自定义"></p>
+<h3 id="输入目的地：不用手机也能搜"><a href="#输入目的地：不用手机也能搜" class="headerlink" title="输入目的地：不用手机也能搜"></a>输入目的地：不用手机也能搜</h3><p><img src="screenshots/09_map_keyboard.png" alt="拼音联想虚拟键盘"></p>
+<p>针对老车机没有输入法的痛点，新增轻量虚拟键盘与拼音联想：</p>
 <ul>
 <li>输入 250 毫秒后先出本地候选，900 毫秒后追加在线候选；</li>
 <li>支持全拼（<code>liangbaosi</code>）、首字母（<code>lbsz</code>）和汉字直接过滤；</li>
 <li>联想来源按优先级排序：历史目的地 → 途经地点 → SD 卡离线 POI 与收藏 → 联网 Nominatim / 高德提示；</li>
-<li>所有匹配与网络请求都在独立后台线程（<code>diy_poi.py</code>，端口 8099）完成，不卡主界面；内置 6763 字 GB2312 拼音表，不引入第三方输入法库；</li>
-<li>离线时仅用本地库，网络断了也不会崩溃。</li>
+<li>匹配与网络请求都在独立后台线程（<code>diy_poi.py</code>，8099 端口）完成；内置 6763 字 GB2312 拼音表，不引入第三方输入法库；</li>
+<li>离线时仅用本地库，断网也不崩溃。</li>
 </ul>
-<p>原有的手机扫码发送目的地、粘贴高德短链自动解析、手机位置投屏到车机地图等功能全部保留。</p>
+<p>原有的手机扫码发送目的地、粘贴高德短链自动解析、手机位置投屏到车机地图、以及限速 / 电子眼 / 红绿灯道路预警全部保留（预警数据需自行录入 <code>diy_road_data.json</code>）。</p>
 <hr>
-<h2 id="六、系统资源页：老车机也要心里有数"><a href="#六、系统资源页：老车机也要心里有数" class="headerlink" title="六、系统资源页：老车机也要心里有数"></a>六、系统资源页：老车机也要心里有数</h2><blockquote>
-<p>[配图待补：系统资源与排版设置（screenshots/10_sys.png）]</p>
-</blockquote>
-<p>CPU 各核频率与占用、芯片温度、内存与 Swap、系统盘与 SD 卡剩余空间、系统负载、运行时间、进程数——全部实时可见。页面底部就是<strong>三套排版</strong>的切换入口：紧凑、标准、舒适，点一下全局生效并记忆。</p>
+<h2 id="六、多媒体与音频仲裁：彻底解决”两路声音”"><a href="#六、多媒体与音频仲裁：彻底解决”两路声音”" class="headerlink" title="六、多媒体与音频仲裁：彻底解决”两路声音”"></a>六、多媒体与音频仲裁：彻底解决”两路声音”</h2><p><img src="screenshots/12_bt_music.png" alt="蓝牙音乐"></p>
+<p>蓝牙音乐通过原厂蓝牙通道实现 A2DP 播放与 AVRCP 控制：可按设备名称扫描连接，支持播放/暂停、上一曲/下一曲，方向盘按键同步控制，右下角媒体卡统一显示歌名、歌手与进度。</p>
+<p>蓝牙 A2DP 播放一度出现<strong>手机与原厂本地音乐同时出声</strong>的问题。最终定位到：原厂 <code>ui</code> 在 source 6（蓝牙音乐）激活时仍继续解码原厂 MP3。做法是在 <code>diy_audio.py</code> 检测到 <code>/tmp/diy_bt_mode=on</code> 时，通过原厂媒体接口 <code>dbus.ui /ui/media local.ui.BSMedia.onMediaCMD</code> 暂停原厂 UI 媒体，并调用 Scheduler 的 <code>SourcePause</code> 关闭调谐器，每 2 秒重申一次，退出蓝牙模式时恢复；现场验证原厂 MP3 播放位置静止、只剩蓝牙一路声音。（Scheduler 本身没有 <code>mediaCmd</code> 方法，只有 <code>SourcePause/SourceResume</code> 信号可触发原厂 <code>mediaCmd</code> 回调。）</p>
+<p>更进一步，新增了统一的<strong>音频焦点仲裁</strong>（<code>diy_audio_focus.py</code>）：按 <code>安全音（来电/倒车）&gt; 导航播报 &gt; DIY 音乐/视频 &gt; DIY 蓝牙音乐 &gt; 原厂 &gt; idle</code> 的优先级，决定谁占用 MCU 音源、谁压低音量（duck）或完全静音（mute）。导航 TTS 播报前先申请焦点并等待 <code>voice_ready</code>，播完自动返还；安全音到来时所有 DIY 音源立即让路。</p>
+<p><img src="screenshots/13_media_local.png" alt="本地音乐库"></p>
+<p><img src="screenshots/14_media_video.png" alt="本地视频库"></p>
+<p>本地媒体库开机扫描 SD 卡与媒体目录，自动生成音乐与视频列表；视频使用 VPU 硬件解码播放，QML 只画控制栏，老芯片也不卡。</p>
 <hr>
-<h2 id="七、天气：更快刷新，随时可查"><a href="#七、天气：更快刷新，随时可查" class="headerlink" title="七、天气：更快刷新，随时可查"></a>七、天气：更快刷新，随时可查</h2><blockquote>
-<p>[配图待补：天气页（screenshots/11_weather.png）]</p>
-</blockquote>
-<p>主界面车速下方常驻天气卡片，点开是完整天气页：当前温度、天气现象、最高/最低温、风力与预报。默认 3 分钟自动刷新，支持 1 / 3 / 5 / 10 分钟手动选择（需要联网，数据来自公开天气接口）。</p>
+<h2 id="七、系统资源、天气与维护模式"><a href="#七、系统资源、天气与维护模式" class="headerlink" title="七、系统资源、天气与维护模式"></a>七、系统资源、天气与维护模式</h2><p><img src="screenshots/10_sys.png" alt="系统资源与排版设置"></p>
+<p>CPU 各核频率与占用、芯片温度、内存与 Swap、系统盘与 SD 卡剩余空间、系统负载、运行时间、进程数全部实时可见。页面底部是<strong>紧凑 / 标准 / 舒适</strong>三套全局排版切换，字号与行距按比例统一缩放，选择自动记忆。</p>
+<p><img src="screenshots/r11_sys.png" alt="系统资源页"></p>
+<p><img src="screenshots/11_weather.png" alt="天气页"></p>
+<p>主界面常驻天气卡片，点开是完整天气页：当前温度、天气现象、最高/最低温、风力与预报；默认 3 分钟自动刷新，支持 1 / 3 / 5 / 10 分钟手动选择（需联网，数据来自公开天气接口）。</p>
+<p><strong>维护模式（R8）</strong>是后来补上的远程运维能力：进入后暂停非必要服务（天气、资源监控、POI、瓦片代理等），但<strong>保留 SSH / WiFi / 网络生命线</strong>，并开放局域网 8096 端口用于远程进入、查询与退出。车机”假死”时也能从电脑连进去救回来，而不是把自己锁在外面。</p>
 <hr>
-<h2 id="八、多媒体：蓝牙音乐与本地影音，两块都补齐"><a href="#八、多媒体：蓝牙音乐与本地影音，两块都补齐" class="headerlink" title="八、多媒体：蓝牙音乐与本地影音，两块都补齐"></a>八、多媒体：蓝牙音乐与本地影音，两块都补齐</h2><blockquote>
-<p>[配图待补：蓝牙音乐（screenshots/12_bt_music.png）]</p>
-</blockquote>
-<p>蓝牙音乐通过原厂蓝牙通道实现 A2DP 播放与 AVRCP 控制：可按设备名称扫描连接，支持播放/暂停、上一曲/下一曲，右下角媒体卡统一显示歌名、歌手与进度，方向盘按键同步控制。部分手机 App 不通过 AVRCP 上报歌名时，会显示占位文字，但播放与切歌不受影响。</p>
-<blockquote>
-<p>[配图待补：本地音乐库（screenshots/13_media_local.png）]</p>
-</blockquote>
-<blockquote>
-<p>[配图待补：本地视频库（screenshots/14_media_video.png）]</p>
-</blockquote>
-<p>本地媒体库在开机时扫描 SD 卡与媒体目录，自动生成音乐与视频列表；视频使用 VPU 硬件解码播放，QML 只画控制栏，老芯片也不卡。进出 DIY 桌面时自动处理音源互斥与恢复，不会出现两路声音叠在一起或切换爆音。</p>
-<hr>
-<h2 id="九、关于“安全”与“原厂保留”"><a href="#九、关于“安全”与“原厂保留”" class="headerlink" title="九、关于“安全”与“原厂保留”"></a>九、关于“安全”与“原厂保留”</h2><p>这部分可能比功能本身更重要：</p>
+<h2 id="八、安全边界与工程纪律"><a href="#八、安全边界与工程纪律" class="headerlink" title="八、安全边界与工程纪律"></a>八、安全边界与工程纪律</h2><p>这部分可能比功能本身更重要：</p>
 <ul>
 <li><strong>原厂二进制零修改</strong>：<code>shell</code> / <code>ui</code> 等核心程序与原厂 MD5 一致；</li>
-<li><strong>原厂文件零权限变更</strong>、原厂启动脚本原厂行零丢失；</li>
+<li><strong>原厂文件零权限变更</strong>、原厂启动脚本原厂行零丢失（<code>compare_with_factory.py</code> 对比结果：原厂行丢失 0、权限变化 0）；</li>
 <li><strong>一键切换原厂 / DIY 桌面</strong>，退出 DIY 时原厂收音机、USB 音源状态自动恢复；</li>
 <li>原厂倒车影像、蓝牙电话、空调与车辆设置等原有功能全部保留；</li>
-<li>日常升级采用在线增量部署：白名单校验 → 上传暂存 → MD5 与语法检查 → 备份 → 原子替换 → 重启守护 → 重载桌面，任一环节失败自动回滚。</li>
+<li>日常升级采用<strong>在线增量部署</strong>：白名单校验 → 上传 <code>/tmp</code> → MD5 与语法检查 → 备份 → 原子替换 → 重启守护 → 重载桌面，任一环节失败自动回滚；</li>
+<li>只有明确发出打包指令时才重建 rootfs、<code>upgrade.bin</code> 与 zip，并跑全量 <code>verify</code>（217 项）、<code>audit</code>（201 项）和原厂对比。最近一次正式打包（2026-12-26）：rootfs MD5 <code>bcff1f502e11b81262566a18af616d27</code>、<code>upgrade.bin</code> MD5 <code>b22b36210624e0e320ccb014061e8909</code>、zip MD5 <code>d65f3d56457f2c88aaa7d11b0c07712d</code>（注入清单 55 项，交付 zip 共 48 个文件 / 200.7 MB）。</li>
 </ul>
 <p>日常使用中真正在变的，只是 DIY 自己的 QML、脚本与配置文件。</p>
 <hr>
-<h2 id="十、写在最后"><a href="#十、写在最后" class="headerlink" title="十、写在最后"></a>十、写在最后</h2><p>这套增强包不是要替代一台新车机，而是把一台被时代落下的原厂车机，重新推到“好用”的水平线：时钟和农历看得清了、油耗和评分有数了、每趟行程和轨迹记得住了、地图能放大了、目的地会打拼音了、连上家里 WiFi 还能把数据同步进 Home Assistant。</p>
-<p>所有截图均为车机实机 1280×720 抓帧，不是渲染效果图。折腾有风险，升级前请做好备份；以上改动仅用于个人学习与技术研究，驾驶中请勿操作屏幕。</p>
-</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://xxiqq.com">小Xiang</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://xxiqq.com/2026/12/27/%E6%8A%8A%E4%B8%80%E5%8F%B0%E8%80%81%E8%BD%A6%E6%9C%BA%E9%87%8D%E6%96%B0%E5%81%9A%E4%BA%86%E4%B8%80%E9%81%8D%EF%BC%9A%E5%AE%9D%E9%AA%8F%20510%20%E5%A4%A9%E5%AE%9D%E8%BD%A6%E6%9C%BA%20DIY%20%E7%89%88%E5%8A%9F%E8%83%BD%E4%BB%8B%E7%BB%8D/">https://xxiqq.com/2026/12/27/%E6%8A%8A%E4%B8%80%E5%8F%B0%E8%80%81%E8%BD%A6%E6%9C%BA%E9%87%8D%E6%96%B0%E5%81%9A%E4%BA%86%E4%B8%80%E9%81%8D%EF%BC%9A%E5%AE%9D%E9%AA%8F%20510%20%E5%A4%A9%E5%AE%9D%E8%BD%A6%E6%9C%BA%20DIY%20%E7%89%88%E5%8A%9F%E8%83%BD%E4%BB%8B%E7%BB%8D/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://xxiqq.com" target="_blank">小Xiang</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"></div><div class="post_share"><div class="social-share" data-image="https://img.picui.cn/free/2024/08/23/66c8ac383b173.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="next-post pull-full"><a href="/2025/08/17/2%20%E5%85%A5%E6%96%87%20%E7%BD%91%E5%90%A7%20%20CIH/" title="二 入文 网吧 CIH"><div class="cover" style="background: var(--default-bg-color)"></div><div class="pagination-info"><div class="label">下一篇</div><div class="next_info">二 入文 网吧 CIH</div></div></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="https://img.picui.cn/free/2024/08/23/66c8ac383b173.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">小Xiang</div><div class="author-info__description">闲言碎语</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">5</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">3</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">1</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/657474615"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/657474615" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:657474615@QQ.COM" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E5%85%88%E7%9C%8B%E7%A1%AC%E4%BB%B6%EF%BC%9A%E8%BF%99%E5%8F%B0%E8%BD%A6%E6%9C%BA%E7%9A%84%E5%BA%95%E5%AD%90"><span class="toc-number">1.</span> <span class="toc-text">一、先看硬件：这台车机的底子</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E4%B8%BB%E7%95%8C%E9%9D%A2%EF%BC%9A%E6%8A%8A%E6%9C%80%E5%B8%B8%E7%94%A8%E7%9A%84%E4%BF%A1%E6%81%AF%EF%BC%8C%E6%94%BE%E5%9C%A8%E6%9C%80%E9%A1%BA%E7%9C%BC%E7%9A%84%E4%BD%8D%E7%BD%AE"><span class="toc-number">2.</span> <span class="toc-text">二、主界面：把最常用的信息，放在最顺眼的位置</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E6%95%B0%E5%AD%97%E4%BB%AA%E8%A1%A8%E7%9B%98%EF%BC%9A%E8%BD%A6%E9%80%9F%E3%80%81%E6%B2%B9%E8%80%97%E3%80%81%E9%A9%BE%E9%A9%B6%E8%AF%84%E5%88%86%EF%BC%8C%E4%B8%80%E7%9C%BC%E7%9C%8B%E5%85%A8"><span class="toc-number">3.</span> <span class="toc-text">三、数字仪表盘：车速、油耗、驾驶评分，一眼看全</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E8%A1%8C%E7%A8%8B%E5%AD%98%E6%A1%A3%EF%BC%9A%E6%AF%8F%E4%B8%80%E8%B6%9F%E8%B7%AF%E9%83%BD%E6%9C%89%E6%8D%AE%E5%8F%AF%E6%9F%A5"><span class="toc-number">4.</span> <span class="toc-text">四、行程存档：每一趟路都有据可查</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E5%AF%BC%E8%88%AA%E5%9C%B0%E5%9B%BE%EF%BC%9A%E6%94%BE%E5%BE%97%E6%9B%B4%E5%A4%A7%EF%BC%8C%E6%8E%A7%E4%BB%B6%E9%9A%8F%E5%BF%83%E6%91%86%EF%BC%8C%E8%BE%93%E5%85%A5%E9%9D%A0%E6%8B%BC%E9%9F%B3%E8%81%94%E6%83%B3"><span class="toc-number">5.</span> <span class="toc-text">五、导航地图：放得更大，控件随心摆，输入靠拼音联想</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9C%B0%E5%9B%BE%E6%8E%A7%E4%BB%B6%E5%8F%AF%E4%BB%A5%E8%87%AA%E5%B7%B1%E2%80%9C%E8%A3%85%E4%BF%AE%E2%80%9D"><span class="toc-number">5.1.</span> <span class="toc-text">地图控件可以自己“装修”</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BE%93%E5%85%A5%E7%9B%AE%E7%9A%84%E5%9C%B0%EF%BC%9A%E4%B8%8D%E7%94%A8%E6%89%8B%E6%9C%BA%E4%B9%9F%E8%83%BD%E6%90%9C"><span class="toc-number">5.2.</span> <span class="toc-text">输入目的地：不用手机也能搜</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E7%B3%BB%E7%BB%9F%E8%B5%84%E6%BA%90%E9%A1%B5%EF%BC%9A%E8%80%81%E8%BD%A6%E6%9C%BA%E4%B9%9F%E8%A6%81%E5%BF%83%E9%87%8C%E6%9C%89%E6%95%B0"><span class="toc-number">6.</span> <span class="toc-text">六、系统资源页：老车机也要心里有数</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E3%80%81%E5%A4%A9%E6%B0%94%EF%BC%9A%E6%9B%B4%E5%BF%AB%E5%88%B7%E6%96%B0%EF%BC%8C%E9%9A%8F%E6%97%B6%E5%8F%AF%E6%9F%A5"><span class="toc-number">7.</span> <span class="toc-text">七、天气：更快刷新，随时可查</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AB%E3%80%81%E5%A4%9A%E5%AA%92%E4%BD%93%EF%BC%9A%E8%93%9D%E7%89%99%E9%9F%B3%E4%B9%90%E4%B8%8E%E6%9C%AC%E5%9C%B0%E5%BD%B1%E9%9F%B3%EF%BC%8C%E4%B8%A4%E5%9D%97%E9%83%BD%E8%A1%A5%E9%BD%90"><span class="toc-number">8.</span> <span class="toc-text">八、多媒体：蓝牙音乐与本地影音，两块都补齐</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B9%9D%E3%80%81%E5%85%B3%E4%BA%8E%E2%80%9C%E5%AE%89%E5%85%A8%E2%80%9D%E4%B8%8E%E2%80%9C%E5%8E%9F%E5%8E%82%E4%BF%9D%E7%95%99%E2%80%9D"><span class="toc-number">9.</span> <span class="toc-text">九、关于“安全”与“原厂保留”</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E3%80%81%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="toc-number">10.</span> <span class="toc-text">十、写在最后</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/27/%E6%8A%8A%E4%B8%80%E5%8F%B0%E8%80%81%E8%BD%A6%E6%9C%BA%E9%87%8D%E6%96%B0%E5%81%9A%E4%BA%86%E4%B8%80%E9%81%8D%EF%BC%9A%E5%AE%9D%E9%AA%8F%20510%20%E5%A4%A9%E5%AE%9D%E8%BD%A6%E6%9C%BA%20DIY%20%E7%89%88%E5%8A%9F%E8%83%BD%E4%BB%8B%E7%BB%8D/" title="把一台老车机重新做了一遍：宝骏 510 天宝车机 DIY 版功能介绍">把一台老车机重新做了一遍：宝骏 510 天宝车机 DIY 版功能介绍</a><time datetime="2026-12-27T12:35:00.000Z" title="发表于 2026-12-27 20:35:00">2026-12-27</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2025/08/17/2%20%E5%85%A5%E6%96%87%20%E7%BD%91%E5%90%A7%20%20CIH/" title="二 入文 网吧 CIH">二 入文 网吧 CIH</a><time datetime="2025-08-16T22:41:00.000Z" title="发表于 2025-08-17 06:41:00">2025-08-17</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2025/08/10/1%20%E6%B3%A1%E9%9D%A2%20%E5%BD%A9%E7%A5%A8%201998/" title="一 泡面 彩票 1998">一 泡面 彩票 1998</a><time datetime="2025-08-09T21:41:00.000Z" title="发表于 2025-08-10 05:41:00">2025-08-10</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2024/08/03/%E9%97%B2%E8%A8%80%E7%A2%8E%E8%AF%AD-%E6%97%B6%E9%97%B4/" title="闲言碎语">闲言碎语</a><time datetime="2024-08-03T11:51:12.000Z" title="发表于 2024-08-03 19:51:12">2024-08-03</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2023/03/29/A%E8%B5%B7%E5%88%9D/" title="最初">最初</a><time datetime="2023-03-29T03:51:12.000Z" title="发表于 2023-03-29 11:51:12">2023-03-29</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2020 - 2026 By 小Xiang</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
+<h2 id="九、迭代过程全记录（2026-12-09-→-2026-12-26）"><a href="#九、迭代过程全记录（2026-12-09-→-2026-12-26）" class="headerlink" title="九、迭代过程全记录（2026-12-09 → 2026-12-26）"></a>九、迭代过程全记录（2026-12-09 → 2026-12-26）</h2><p>这不是一次成型的项目，而是连续十几天、十几轮”上车验证 → 发现问题 → 改 → 再上车”的结果。按时间线梳理：</p>
+<table>
+<thead>
+<tr>
+<th>时间 / 轮次</th>
+<th>主要工作</th>
+<th>关键卡点与解法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>12-09 ～ 12-14</strong> 起步与联网</td>
+<td>调研安卓手机互联（SSPLink），逆向倒车影像机制并做虚拟按键包；采购 RT5370 USB WiFi 网卡</td>
+<td>USB 口是 iAP2 不是网卡，USBNET 失败；WIFI1～WIFI4 反复诊断，最终 <strong>WIFI5 直接在驱动 ID 表注入 <code>148f:5370</code></strong> 根治，WIFI6 打通 SSH</td>
+</tr>
+<tr>
+<td><strong>12-15 ～ 12-19</strong> 桌面与包体安全</td>
+<td>SSH 打通后部署首套 DIY 桌面；重建最终刷机包，逐文件校验权限；V6.0.0 预留版本号、保留 SSH/WiFi 生命线；接入 Home Assistant 仪表盘（地图轨迹、趋势图、全屏）与媒体库扫描</td>
+<td>从 zip 成品复查抓到一个真 BUG 并修复；与原厂包逐文件对比确认零丢失、零权限变化</td>
+</tr>
+<tr>
+<td><strong>12-20</strong> 第二～五轮</td>
+<td>第二轮修复；新增手机蓝牙音乐（按名称连接、与 OBD 共存）；第五轮做数字仪表盘、油耗续航与行程统计</td>
+<td>蓝牙通道与 OBD 共用 HCI 时的冲突处理；GPS 里程按轨迹积分并抑制停车漂移</td>
+</tr>
+<tr>
+<td><strong>12-21</strong> 第六～九轮</td>
+<td>蓝牙音乐、硬件视频、油耗估算、GPS 里程、删倒车磁贴；顶部文字清理与在线导航；六项增强；「镇 - 村」纯 GPS 离线解析</td>
+<td>视频改走 VPU 硬解；离线地名用县界约束 + 300 米滞回防抖</td>
+</tr>
+<tr>
+<td><strong>12-22 ～ 12-23</strong> 实车升级与热修复（九项升级批次）</td>
+<td>日志中称「第十一轮九项升级」，实车部署与热修复；镇名纠偏；新增驾驶评分、GPS 里程提速；行程 SD 卡存档与家庭 WiFi 同步 HA；历史行程页</td>
+<td>部署脚本白名单过严误拒 DIY 自有文件 → 改精确白名单；<code>MapView.qml</code> 在 Qt5.2 上 <code>Pinch</code> 无 <code>onUpdated</code> 导致桌面崩溃 → 改 <code>MultiPointTouchArea</code>；<code>uiFont</code> 挂载位置与中文 URL 编码修复</td>
+</tr>
+<tr>
+<td><strong>12-24</strong> 地图、键盘与图文</td>
+<td>地图 Z19 + Z20 插值、控件自定义、拼音联想键盘；主页面时间上移 + 农历显示；直读 <code>/dev/fb0</code> 采集 14 张实机截图并写出首版图文介绍</td>
+<td>Qt5.2 无 <code>grabToImage</code> → 自写 PNG 编码直读 framebuffer；农历 1900–2100 与 Python 参考实现交叉验证 4018 天零差异；HA 侧补装 mosquitto 并修正 <code>state_class</code></td>
+</tr>
+<tr>
+<td><strong>12-26 上午 09:20–09:44</strong> 体验修复</td>
+<td>修复蓝牙双声道；主页「曲库 / 视频」大按钮；历史行程详情叠加地图（<code>TrackMap.qml</code>）；最近行程倒序 + 行内清除 + 序号正序</td>
+<td>原厂 <code>ui</code> 在蓝牙模式下仍播放 MP3 → <code>onMediaCMD</code> 暂停 + 2 秒重申；删除链路端到端测试后用 tar 备份还原，17 条行程完整保留</td>
+</tr>
+<tr>
+<td><strong>12-26 下午 16:05 / 16:50</strong> R10、R11</td>
+<td>R10 六项升级与地图三布局（极简悬浮 / 左右分栏 / 底部抽屉）、控件自动避让；R11（音频焦点仲裁 / 维护模式保留网络 / 8096 远程运维）</td>
+<td>部署脚本 <code>already diy</code> 误判与自动回滚 → 修正重载流程；本地 CRLF 导致 <code>sh -n</code> 失败 → 统一 LF；Scheduler 无 <code>mediaCmd</code> 方法 → 改用 <code>SourcePause/SourceResume</code> 触发信号</td>
+</tr>
+<tr>
+<td><strong>12-26 18:06</strong> V6.0.0 正式打包</td>
+<td>注入清单增至 55 项；重建 rootfs / <code>upgrade.bin</code> / 交付 zip（48 个文件 / 200.7 MB）</td>
+<td>更新 5 处过时验证断言并补 3 项新功能断言；verify 217/217、audit 201/201、原厂对比零丢失零权限变化</td>
+</tr>
+<tr>
+<td><strong>12-26 晚</strong> 开源交付</td>
+<td>源码脱敏后推送至 GitHub 仓库 <code>657474615/baojun510-cn180s-diy</code>；同日在本地仓库编写免责声明、开源声明与非商业使用许可</td>
+<td>刷机包不入库，避免版权与体积问题；配置令牌全部替换为占位符</td>
+</tr>
+</tbody></table>
+<h3 id="几个值得记下来的坑"><a href="#几个值得记下来的坑" class="headerlink" title="几个值得记下来的坑"></a>几个值得记下来的坑</h3><ol>
+<li><strong>老系统不按新文档工作</strong>：Qt 5.2 的 <code>Pinch</code> 没有 <code>onUpdated</code>、没有 <code>grabToImage</code>，于是地图捏合自己写 <code>MultiPointTouchArea</code>，截图直接读 <code>/dev/fb0</code> 用纯 Python 编码 PNG。</li>
+<li><strong>WiFi 网卡靠”改驱动 ID 表”才真正稳定</strong>：前面几版动态注入、重绑都折在单 USB 口与驱动加载时序上，最后直接把 <code>148f:5370</code> 写进驱动 ID 表才一劳永逸。</li>
+<li><strong>音频是整套系统最绕的部分</strong>：原厂 Scheduler 只有 <code>SourcePause/SourceResume</code> 信号、没有 <code>mediaCmd</code> 方法；蓝牙播放时原厂 <code>ui</code> 还会偷偷继续解码 MP3。这些结论都是靠 <code>dbus-monitor</code> 和实时观察 MP3 播放位置一点点试出来的。</li>
+<li><strong>每次上车都留退路</strong>：先备份、MD5 校验、原子替换、失败自动回滚；行程删除测试后还用 tar 备份把真实数据完整还原。这也是十几天折腾下来没把车机刷成砖的原因。</li>
+</ol>
+<hr>
+<h2 id="十、写在最后"><a href="#十、写在最后" class="headerlink" title="十、写在最后"></a>十、写在最后</h2><p>这套增强包不是要替代一台新车机，而是把一台被时代落下的原厂车机，重新推到”好用”的水平线：时钟和农历看得清了、油耗和评分有数了、每趟行程和轨迹记得住了、地图能放大了、目的地会打拼音了、蓝牙放歌不再双声道打架了、连上家里 WiFi 还能把数据同步进 Home Assistant。</p>
+<p>源码、构建与验证脚本、实机截图都放在 <a target="_blank" rel="noopener" href="https://github.com/657474615/baojun510-cn180s-diy">https://github.com/657474615/baojun510-cn180s-diy</a>，仅限个人学习研究与非商业使用（完整的免责声明与许可条款见仓库文档）。折腾有风险，升级前请做好备份；以上改动仅用于个人学习与技术研究，与任何汽车厂商无关，驾驶中请勿操作屏幕。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://xxiqq.com">小Xiang</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://xxiqq.com/2026/12/27/%E6%8A%8A%E4%B8%80%E5%8F%B0%E8%80%81%E8%BD%A6%E6%9C%BA%E9%87%8D%E6%96%B0%E5%81%9A%E4%BA%86%E4%B8%80%E9%81%8D%EF%BC%9A%E5%AE%9D%E9%AA%8F%20510%20%E5%A4%A9%E5%AE%9D%E8%BD%A6%E6%9C%BA%20DIY%20%E7%89%88%E5%8A%9F%E8%83%BD%E4%BB%8B%E7%BB%8D/">https://xxiqq.com/2026/12/27/%E6%8A%8A%E4%B8%80%E5%8F%B0%E8%80%81%E8%BD%A6%E6%9C%BA%E9%87%8D%E6%96%B0%E5%81%9A%E4%BA%86%E4%B8%80%E9%81%8D%EF%BC%9A%E5%AE%9D%E9%AA%8F%20510%20%E5%A4%A9%E5%AE%9D%E8%BD%A6%E6%9C%BA%20DIY%20%E7%89%88%E5%8A%9F%E8%83%BD%E4%BB%8B%E7%BB%8D/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://xxiqq.com" target="_blank">小Xiang</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E5%AE%9D%E9%AA%8F510-%E8%BD%A6%E6%9C%BADIY-i-MX6DL-Qt-QML-%E8%93%9D%E7%89%99A2DP-Home-Assistant-%E7%A6%BB%E7%BA%BF%E5%9C%B0%E5%9B%BE/">宝骏510, 车机DIY, i.MX6DL, Qt/QML, 蓝牙A2DP, Home Assistant, 离线地图</a></div><div class="post_share"><div class="social-share" data-image="https://img.picui.cn/free/2024/08/23/66c8ac383b173.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="next-post pull-full"><a href="/2025/08/17/2%20%E5%85%A5%E6%96%87%20%E7%BD%91%E5%90%A7%20%20CIH/" title="二 入文 网吧 CIH"><div class="cover" style="background: var(--default-bg-color)"></div><div class="pagination-info"><div class="label">下一篇</div><div class="next_info">二 入文 网吧 CIH</div></div></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="https://img.picui.cn/free/2024/08/23/66c8ac383b173.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">小Xiang</div><div class="author-info__description">闲言碎语</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">5</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">4</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">1</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/657474615"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/657474615" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:657474615@QQ.COM" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%8A%8A%E4%B8%80%E5%8F%B0%E8%80%81%E8%BD%A6%E6%9C%BA%E9%87%8D%E6%96%B0%E5%81%9A%E4%BA%86%E4%B8%80%E9%81%8D%EF%BC%9A%E5%AE%9D%E9%AA%8F-510-%E5%A4%A9%E5%AE%9D%E8%BD%A6%E6%9C%BA-DIY-%E7%89%88%E5%8A%9F%E8%83%BD%E5%85%A8%E8%A7%A3%E4%B8%8E%E8%BF%AD%E4%BB%A3%E5%AE%9E%E5%BD%95"><span class="toc-number">1.</span> <span class="toc-text">把一台老车机重新做了一遍：宝骏 510 天宝车机 DIY 版功能全解与迭代实录</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E5%85%88%E7%9C%8B%E7%A1%AC%E4%BB%B6%EF%BC%9A%E8%BF%99%E5%8F%B0%E8%BD%A6%E6%9C%BA%E7%9A%84%E5%BA%95%E5%AD%90%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%BA%A6%E6%9D%9F"><span class="toc-number">1.1.</span> <span class="toc-text">一、先看硬件：这台车机的底子与工程约束</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E4%B8%BB%E7%95%8C%E9%9D%A2%EF%BC%9A%E6%8A%8A%E6%9C%80%E5%B8%B8%E7%94%A8%E7%9A%84%E4%BF%A1%E6%81%AF%EF%BC%8C%E6%94%BE%E5%9C%A8%E6%9C%80%E9%A1%BA%E7%9C%BC%E7%9A%84%E4%BD%8D%E7%BD%AE"><span class="toc-number">1.2.</span> <span class="toc-text">二、主界面：把最常用的信息，放在最顺眼的位置</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E6%95%B0%E5%AD%97%E4%BB%AA%E8%A1%A8%E7%9B%98%EF%BC%9A%E8%BD%A6%E9%80%9F%E3%80%81%E6%B2%B9%E8%80%97%E3%80%81%E9%A9%BE%E9%A9%B6%E8%AF%84%E5%88%86%EF%BC%8C%E4%B8%80%E7%9C%BC%E7%9C%8B%E5%85%A8"><span class="toc-number">1.3.</span> <span class="toc-text">三、数字仪表盘：车速、油耗、驾驶评分，一眼看全</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E8%A1%8C%E7%A8%8B%EF%BC%9A%E4%BB%8E%E2%80%9D%E6%9C%AC%E6%AC%A1%E8%A1%8C%E7%A8%8B%E2%80%9D%E5%88%B0%E2%80%9D%E6%AF%8F%E4%B8%80%E8%B6%9F%E9%83%BD%E6%9C%89%E8%BD%A8%E8%BF%B9%E5%9C%B0%E5%9B%BE%E2%80%9D"><span class="toc-number">1.4.</span> <span class="toc-text">四、行程：从”本次行程”到”每一趟都有轨迹地图”</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%9C%80%E8%BF%91%E8%A1%8C%E7%A8%8B%EF%BC%9A%E5%80%92%E5%BA%8F-%E6%AD%A3%E5%BA%8F%E7%BC%96%E5%8F%B7-%E8%A1%8C%E5%86%85%E6%B8%85%E9%99%A4"><span class="toc-number">1.4.1.</span> <span class="toc-text">最近行程：倒序 + 正序编号 + 行内清除</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8E%86%E5%8F%B2%E8%A1%8C%E7%A8%8B%EF%BC%9ASD-%E5%8D%A1%E5%AD%98%E6%A1%A3-%E5%AE%B6%E5%BA%AD-WiFi-%E5%90%8C%E6%AD%A5-HA"><span class="toc-number">1.4.2.</span> <span class="toc-text">历史行程：SD 卡存档 + 家庭 WiFi 同步 HA</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E5%AF%BC%E8%88%AA%E5%9C%B0%E5%9B%BE%EF%BC%9A%E6%94%BE%E5%BE%97%E6%9B%B4%E5%A4%A7%E3%80%81%E6%8E%A7%E4%BB%B6%E9%9A%8F%E5%BF%83%E6%91%86%E3%80%81%E8%BE%93%E5%85%A5%E9%9D%A0%E6%8B%BC%E9%9F%B3%E8%81%94%E6%83%B3"><span class="toc-number">1.5.</span> <span class="toc-text">五、导航地图：放得更大、控件随心摆、输入靠拼音联想</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%89%E5%A5%97%E5%9C%B0%E5%9B%BE%E5%B8%83%E5%B1%80%EF%BC%8C%E8%87%AA%E7%94%B1%E5%88%87%E6%8D%A2"><span class="toc-number">1.5.1.</span> <span class="toc-text">三套地图布局，自由切换</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9C%B0%E5%9B%BE%E6%8E%A7%E4%BB%B6%E5%8F%AF%E4%BB%A5%E8%87%AA%E5%B7%B1%E2%80%9D%E8%A3%85%E4%BF%AE%E2%80%9D"><span class="toc-number">1.5.2.</span> <span class="toc-text">地图控件可以自己”装修”</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BE%93%E5%85%A5%E7%9B%AE%E7%9A%84%E5%9C%B0%EF%BC%9A%E4%B8%8D%E7%94%A8%E6%89%8B%E6%9C%BA%E4%B9%9F%E8%83%BD%E6%90%9C"><span class="toc-number">1.5.3.</span> <span class="toc-text">输入目的地：不用手机也能搜</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E5%A4%9A%E5%AA%92%E4%BD%93%E4%B8%8E%E9%9F%B3%E9%A2%91%E4%BB%B2%E8%A3%81%EF%BC%9A%E5%BD%BB%E5%BA%95%E8%A7%A3%E5%86%B3%E2%80%9D%E4%B8%A4%E8%B7%AF%E5%A3%B0%E9%9F%B3%E2%80%9D"><span class="toc-number">1.6.</span> <span class="toc-text">六、多媒体与音频仲裁：彻底解决”两路声音”</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E3%80%81%E7%B3%BB%E7%BB%9F%E8%B5%84%E6%BA%90%E3%80%81%E5%A4%A9%E6%B0%94%E4%B8%8E%E7%BB%B4%E6%8A%A4%E6%A8%A1%E5%BC%8F"><span class="toc-number">1.7.</span> <span class="toc-text">七、系统资源、天气与维护模式</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AB%E3%80%81%E5%AE%89%E5%85%A8%E8%BE%B9%E7%95%8C%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%BA%AA%E5%BE%8B"><span class="toc-number">1.8.</span> <span class="toc-text">八、安全边界与工程纪律</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B9%9D%E3%80%81%E8%BF%AD%E4%BB%A3%E8%BF%87%E7%A8%8B%E5%85%A8%E8%AE%B0%E5%BD%95%EF%BC%882026-12-09-%E2%86%92-2026-12-26%EF%BC%89"><span class="toc-number">1.9.</span> <span class="toc-text">九、迭代过程全记录（2026-12-09 → 2026-12-26）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%87%A0%E4%B8%AA%E5%80%BC%E5%BE%97%E8%AE%B0%E4%B8%8B%E6%9D%A5%E7%9A%84%E5%9D%91"><span class="toc-number">1.9.1.</span> <span class="toc-text">几个值得记下来的坑</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E3%80%81%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="toc-number">1.10.</span> <span class="toc-text">十、写在最后</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/27/%E6%8A%8A%E4%B8%80%E5%8F%B0%E8%80%81%E8%BD%A6%E6%9C%BA%E9%87%8D%E6%96%B0%E5%81%9A%E4%BA%86%E4%B8%80%E9%81%8D%EF%BC%9A%E5%AE%9D%E9%AA%8F%20510%20%E5%A4%A9%E5%AE%9D%E8%BD%A6%E6%9C%BA%20DIY%20%E7%89%88%E5%8A%9F%E8%83%BD%E4%BB%8B%E7%BB%8D/" title="把一台老车机重新做了一遍：宝骏 510 天宝车机 DIY 版功能全解与迭代实录">把一台老车机重新做了一遍：宝骏 510 天宝车机 DIY 版功能全解与迭代实录</a><time datetime="2026-12-27T12:35:00.000Z" title="发表于 2026-12-27 20:35:00">2026-12-27</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2025/08/17/2%20%E5%85%A5%E6%96%87%20%E7%BD%91%E5%90%A7%20%20CIH/" title="二 入文 网吧 CIH">二 入文 网吧 CIH</a><time datetime="2025-08-16T22:41:00.000Z" title="发表于 2025-08-17 06:41:00">2025-08-17</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2025/08/10/1%20%E6%B3%A1%E9%9D%A2%20%E5%BD%A9%E7%A5%A8%201998/" title="一 泡面 彩票 1998">一 泡面 彩票 1998</a><time datetime="2025-08-09T21:41:00.000Z" title="发表于 2025-08-10 05:41:00">2025-08-10</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2024/08/03/%E9%97%B2%E8%A8%80%E7%A2%8E%E8%AF%AD-%E6%97%B6%E9%97%B4/" title="闲言碎语">闲言碎语</a><time datetime="2024-08-03T11:51:12.000Z" title="发表于 2024-08-03 19:51:12">2024-08-03</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2023/03/29/A%E8%B5%B7%E5%88%9D/" title="最初">最初</a><time datetime="2023-03-29T03:51:12.000Z" title="发表于 2023-03-29 11:51:12">2023-03-29</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2020 - 2026 By 小Xiang</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
